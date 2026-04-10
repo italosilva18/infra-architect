@@ -1,0 +1,38 @@
+{
+  "hooks": [
+    {
+      "type": "PreToolUse",
+      "matcher": "Bash",
+      "hook": {
+        "type": "prompt",
+        "prompt": "SAFETY CHECK: The command '${TOOL_INPUT}' appears to contain a potentially destructive operation. Evaluate if this is safe to run. If it targets production data, containers, or system services, add a warning to your response asking the user to confirm. Only block (respond with 'no') if the command would cause irreversible damage to production systems.",
+        "if": {
+          "operator": "or",
+          "conditions": [
+            { "tool_input_contains": "rm -rf /" },
+            { "tool_input_contains": "docker system prune -a" },
+            { "tool_input_contains": "DROP DATABASE" },
+            { "tool_input_contains": "DROP TABLE" },
+            { "tool_input_contains": "TRUNCATE" },
+            { "tool_input_contains": "docker stop $(docker ps -q)" },
+            { "tool_input_contains": "systemctl stop" },
+            { "tool_input_contains": "iptables -F" },
+            { "tool_input_contains": "kill -9 1" },
+            { "tool_input_contains": "mkfs" },
+            { "tool_input_contains": "fdisk" },
+            { "tool_input_contains": "dd if=" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "SessionStart",
+      "hook": {
+        "type": "command",
+        "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/session-context.sh",
+        "async": true,
+        "timeout": 15
+      }
+    }
+  ]
+}

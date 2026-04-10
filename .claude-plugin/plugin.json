@@ -1,0 +1,12 @@
+{
+  "name": "infra-architect",
+  "description": "Cloud infrastructure and software architecture agents, skills, and tools for Go/Docker/VPS/Cloudflare stacks",
+  "version": "1.0.0",
+  "author": {
+    "name": "Costa",
+    "url": "https://github.com/costalopes71"
+  },
+  "repository": "https://github.com/costalopes71/infra-architect",
+  "license": "MIT",
+  "keywords": ["cloud", "infrastructure", "architecture", "docker", "devops", "security", "database", "go", "nginx", "cloudflare"]
+}

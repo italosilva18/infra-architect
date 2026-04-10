@@ -1,0 +1,44 @@
+{
+  "marketplace": {
+    "slug": "infra-architect",
+    "display_name": "Infra Architect",
+    "tagline": "Cloud infrastructure and software architecture for Go/Docker/VPS stacks",
+    "description": "A Claude Code plugin tailored for Go (Gin/Fiber/Echo), Docker/Docker Compose, VPS (Contabo/dedicated servers), Cloudflare (DNS/SSL/proxy), PostgreSQL, MongoDB, Redis, RabbitMQ, MinIO, and Nginx stacks. Provides safety hooks for dangerous production commands and automatic project context detection on session start.",
+    "category": "devops",
+    "icon": "server",
+    "features": [
+      {
+        "title": "Production Safety Hooks",
+        "description": "PreToolUse hook that intercepts dangerous commands (rm -rf, DROP DATABASE, docker system prune, iptables flush, etc.) and prompts for confirmation before execution."
+      },
+      {
+        "title": "Automatic Project Detection",
+        "description": "SessionStart hook that detects Go modules, Docker Compose services, Node.js projects, Dockerfiles, Nginx configs, and .env files, providing instant context to Claude."
+      }
+    ],
+    "compatibility": {
+      "claude_code": ">=1.0.0"
+    },
+    "tags": [
+      "go",
+      "docker",
+      "docker-compose",
+      "nginx",
+      "cloudflare",
+      "postgresql",
+      "mongodb",
+      "redis",
+      "rabbitmq",
+      "minio",
+      "vps",
+      "contabo",
+      "infrastructure",
+      "devops",
+      "security"
+    ],
+    "screenshots": [],
+    "changelog": {
+      "1.0.0": "Initial release with production safety hooks and session context detection."
+    }
+  }
+}
